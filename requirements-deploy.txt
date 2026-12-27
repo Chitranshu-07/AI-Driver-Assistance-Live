@@ -1,0 +1,6 @@
+flask>=3.0
+gunicorn>=22.0
+numpy
+gTTS>=2.5
+mediapipe
+ai-edge-litert

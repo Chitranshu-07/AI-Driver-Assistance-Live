@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+data/
+.env
+result.jpg
+model/*.h5
+sign_files/
+stop_files/
+stop.webp

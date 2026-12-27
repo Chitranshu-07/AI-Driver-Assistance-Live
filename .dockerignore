@@ -1,0 +1,14 @@
+venv
+.venv
+__pycache__
+*.pyc
+data
+.env
+*.h5
+.git
+tests
+run_test_server.py
+debug_signs.py
+thread_test.py
+convert_tflite.py
+requirements.txt

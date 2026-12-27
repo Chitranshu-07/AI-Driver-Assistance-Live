@@ -1,0 +1,5 @@
+flask>=3.0
+numpy
+tensorflow>=2.12
+gTTS>=2.5
+mediapipe

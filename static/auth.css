@@ -1,0 +1,53 @@
+/* Login / Signup pages. Rang style.css ke variables se aate hain. */
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px 28px;
+}
+
+.auth-card h1 { font-size: 24px; margin-bottom: 6px; }
+.auth-card .sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+
+.auth-card label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+
+.auth-card input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 15px;
+}
+.auth-card input:focus { outline: none; border-color: var(--accent-2); }
+
+.auth-card .btn { width: 100%; margin-top: 22px; padding: 12px; font-size: 15px; }
+
+.auth-error {
+  background: rgba(255, 77, 94, 0.12);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.auth-switch { margin-top: 20px; text-align: center; font-size: 14px; color: var(--muted); }
+.auth-switch a { color: var(--accent); text-decoration: none; }
+.auth-switch a:hover { text-decoration: underline; }
+
+/* Topbar par naam + logout */
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+.user-box { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+.user-box .btn { padding: 6px 12px; font-size: 13px; }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Driver Assistance System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+</head>
+<body data-lang="{{ alert_lang }}">
+
+  <header class="topbar">
+    <h1>AI-Based Driver Assistance System</h1>
+    <div class="user-box">
+      <span>{{ user['name'] if user else '' }}</span>
+      <a class="btn btn-ghost" href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <div class="card-head">
+        <h2>Live Camera</h2>
+        <span id="badge" class="badge">Camera off</span>
+      </div>
+
+      <div class="video-wrap">
+        <video id="cam" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div id="placeholder" class="placeholder">Camera band hai</div>
+      </div>
+
+      <div class="controls">
+        <button id="toggle" class="btn">Start camera</button>
+        <button id="sound" class="btn btn-ghost">🔊 Sound on</button>
+        <p id="error" class="error"></p>
+      </div>
+      <p class="privacy">Aapki video aapke browser se detection ke liye bheji jaati hai. Frames save nahi kiye jaate.</p>
+    </section>
+
+    <aside class="side">
+      <section id="sign-card" class="card sign-card safe">
+        <h2>Detected Sign</h2>
+        <div id="sign" class="sign">–</div>
+        <div class="conf-row"><span>Confidence</span><span id="confidence">–</span></div>
+        <div class="bar"><div id="conf-bar" class="bar-fill"></div></div>
+        <p id="status-text" class="status-text">Camera start karein</p>
+      </section>
+
+      <section id="driver-card" class="card driver-card safe">
+        <h2>Driver Monitor</h2>
+        <div id="driver-state" class="driver-state">–</div>
+        <p id="driver-msg" class="status-text">Camera start karein</p>
+        <dl class="stats">
+          <div><dt>Aankhein</dt><dd id="d-eyes">–</dd></div>
+          <div><dt>EAR</dt><dd id="d-ear">–</dd></div>
+          <div><dt>Band rahi</dt><dd id="d-closed">–</dd></div>
+          <div><dt>PERCLOS (30 s)</dt><dd id="d-perclos">–</dd></div>
+          <div><dt>Jamhai (5 min)</dt><dd id="d-yawns">–</dd></div>
+        </dl>
+      </section>
+    </aside>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
