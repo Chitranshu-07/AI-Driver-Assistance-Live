@@ -2,8 +2,8 @@
 
 Detects **traffic signs** from a webcam and warns the driver by **voice** when they show signs of **drowsiness** (closed eyes, yawning). Everything runs in the browser, so nothing needs to be installed.
 
-**Live demo:** <YOUR-RENDER-LINK>
-**Demo video:** <VIDEO-LINK-OR-GIF>
+**Live demo:** https://ai-driver-assistance-live.onrender.com
+
 
 > Runs on a free server: it sleeps after 15 minutes of inactivity and takes about a minute to wake up.
 
