@@ -1,4 +1,7 @@
-# AI Driver Assistance System
+
+
+
+   # AI Driver Assistance System
 
 Detects **traffic signs** from a webcam and warns the driver by **voice** when they show signs of **drowsiness** (closed eyes, yawning). Everything runs in the browser, so nothing needs to be installed.
 
@@ -27,6 +30,17 @@ Browser webcam (getUserMedia)
    -> JSON result
    -> The browser draws the overlay and plays the voice alert
 ```
+
+## Model
+
+- Architecture: MobileNetV2-based classifier, 224x224 input, 5 classes
+- Validation accuracy: **93.6%** on 1,302 held-out images (the 20% of the training folder that was not used for training)
+- Per class: NoEntry 99.1%, Pedestrian 100%, Yield 100%, SpeedLimit 88.1%, Stop 82.1%
+- Most common errors: SpeedLimit and Stop being confused with each other or with No Entry (all round, red-bordered signs)
+- The class sizes are unbalanced (for example, Pedestrian has far fewer images), so per-class numbers on small classes are less reliable
+- To limit false alerts, the server only accepts a prediction with confidence of at least 0.80 and a clear gap over the second-best class
+
+You can reproduce the accuracy with `python evaluate.py <dataset-folder> --val-split 0.2`.
 
 ## Tech stack
 
@@ -62,6 +76,7 @@ Frames are sent to the server only for detection and are processed in memory. Th
 
 - The sign model has no "background" class, so plain red objects can occasionally be misread. Filters reduce this.
 - Sign candidates are found by their red border, so signs without a red border are detected less reliably.
+- The accuracy numbers come from a validation split, not a separate test set, and real webcam conditions (lighting, phone screens) are harder than the dataset.
 - The free hosting plan has little CPU, so detection can be slow.
 - The free hosting disk is temporary, so accounts are lost on redeploy.
 
@@ -73,4 +88,4 @@ Frames are sent to the server only for detection and are processed in memory. Th
 
 ## Author
 
-Chitranshu Kumar, <LINKEDIN-OR-EMAIL>
+Chitranshu Kumar, <https://www.linkedin.com/in/chitranshu-kumar-0773432b1/>
