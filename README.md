@@ -42,6 +42,22 @@ Browser webcam (getUserMedia)
 
 You can reproduce the accuracy with `python evaluate.py <dataset-folder> --val-split 0.2`.
 
+## Training
+
+The sign classifier is trained with `training/train_model.py`:
+
+- Transfer learning: MobileNetV2 pre-trained on ImageNet, base layers frozen
+- New head: GlobalAveragePooling2D -> Dense(128, ReLU) -> Dense(5, softmax)
+- Adam optimizer, categorical cross-entropy, 5 epochs, batch size 32, 224x224 input
+- 80/20 train/validation split from a single folder of class sub-folders (`data/train/<class>/`)
+- The dataset is not included in this repository because of its size
+
+Run it from a folder that contains `data/train/` with one sub-folder per class:
+
+```bash
+python training/train_model.py
+```
+
 ## Tech stack
 
 | Purpose | Technology |
